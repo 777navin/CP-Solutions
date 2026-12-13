@@ -1,35 +1,45 @@
+#include <bits/stdc++.h>
+
+
+
 #include <iostream>
 #include <string>
 
+
+
+
 using namespace std ;
 
-void run() {
+
+
+void r() {
 
     int n ;
     string s , a , b ;
 
     if ( !( cin >> n >> s >> a >> b ) ) return ;
 
-    int m = 0 ;
-    int ca = 0 ;
-    int cb = 0 ;
+    int f = 0 ;
+    int d = 0 ;
 
 
     for ( int i = 0 ; i < n ; ++i ) {
 
-        int p = m ^ ( i & 1 ) ;
+        int mask = f ^ ( i & 1 ) ;
 
-        ca += ( ( a[ i ] - '0' ) ^ p ) ;
-        cb += ( ( b[ i ] - '0' ) ^ p ) ;
+        int xa = ( a[ i ] - '0' ) ^ mask ;
+        int xb = ( b[ i ] - '0' ) ^ mask ;
+
+        d += ( xa - xb ) ;
 
         if ( i + 1 < n && s[ i ] == 'D' ) {
-            m ^= 1 ;
+            f ^= 1 ;
         }
 
     }
 
 
-    if ( ca == cb ) {
+    if ( d == 0 ) {
 
         cout << "YES\n" ;
 
@@ -46,13 +56,15 @@ int main() {
     ios_base::sync_with_stdio( false ) ;
     cin.tie( NULL ) ;
 
-    int tc ;
+    int t ;
 
-    if ( cin >> tc ) {
+    if ( cin >> t ) {
 
-        while ( tc-- ) {
 
-            run() ;
+
+        while ( t-- ) {
+
+            r() ;
 
         }
 
